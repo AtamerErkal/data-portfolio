@@ -1,0 +1,459 @@
+import React, { useState, useEffect } from 'react';
+import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
+
+export default function AtamerPortfolio() {
+  const [lang, setLang] = useState('en');
+  const [displayedText, setDisplayedText] = useState('');
+  const [textIndex, setTextIndex] = useState(0);
+  const [activeNav, setActiveNav] = useState('about');
+
+  const textSequence = ['Atamer Erkal', 'MLOps Engineer', 'Defence AI', 'Healthcare AI'];
+
+  useEffect(() => {
+    let charIndex = 0;
+    let sequenceIndex = 0;
+    let isDeleting = false;
+
+    const type = () => {
+      const currentText = textSequence[sequenceIndex];
+
+      if (!isDeleting && charIndex < currentText.length) {
+        setDisplayedText(currentText.substring(0, charIndex + 1));
+        charIndex++;
+      } else if (isDeleting && charIndex > 0) {
+        setDisplayedText(currentText.substring(0, charIndex - 1));
+        charIndex--;
+      } else if (!isDeleting && charIndex === currentText.length) {
+        setTimeout(() => { isDeleting = true; }, 1500);
+      } else if (isDeleting && charIndex === 0) {
+        sequenceIndex = (sequenceIndex + 1) % textSequence.length;
+        isDeleting = false;
+      }
+
+      setTimeout(type, isDeleting ? 50 : 80);
+    };
+
+    type();
+  }, []);
+
+  const content = {
+    en: {
+      nav: ['About', 'Skills', 'Projects', 'Contact'],
+      hero: {
+        subtitle: 'MLOps Engineer & Healthcare/Defence AI Specialist'
+      },
+      about: {
+        title: 'About',
+        text: "Machine Learning Engineer with 5+ years building production-grade ML systems in regulated, security-critical environments. Specialized in MLOps pipelines, Explainable AI, and healthcare/defence applications. Former NATO Planning Officer with proven track record of mentoring 100+ professionals."
+      },
+      skills: {
+        title: 'Skills',
+        categories: [
+          {
+            label: 'Machine Learning',
+            items: ['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'CNNs']
+          },
+          {
+            label: 'MLOps & Cloud',
+            items: ['MLflow', 'DVC', 'Docker', 'GitHub Actions', 'Azure ML', 'CI/CD']
+          },
+          {
+            label: 'Data Engineering',
+            items: ['SQL (PostgreSQL)', 'Pandas', 'NumPy', 'Git', 'ETL', 'Data Pipelines']
+          },
+          {
+            label: 'Visualization',
+            items: ['Power BI', 'Matplotlib', 'Seaborn', 'Plotly', 'Streamlit', 'Dashboards']
+          },
+          {
+            label: 'Healthcare & Compliance',
+            items: ['Medical Imaging', 'GDPR', 'EU AI Act', 'Clinical Analytics', 'EHR Integration', 'Patient Safety']
+          },
+          {
+            label: 'Defence & Security',
+            items: ['NATO Operations', 'Threat Assessment', 'Safety-Critical Systems', 'Real-Time Analysis', 'Operational Planning', 'Data Security']
+          }
+        ]
+      },
+      projects: {
+        title: 'Projects',
+        items: [
+          {
+            name: 'VANGUARD',
+            shortDesc: 'Air Track Classification',
+            category: 'Defence AI & Threat Assessment',
+            fullDesc: 'Implemented XGBoost-based aerial threat classification for NATO C2 systems. Achieved real-time situational awareness with 3D flight path visualization and anomaly detection.',
+            tech: ['XGBoost', 'Python', '3D Visualization', 'Defence AI'],
+            github: 'github.com/AtamerErkal/VANGUARD_Project',
+            live: 'vanguard-ai.streamlit.app',
+            emoji: '🛡️',
+            image: 'images/VANGUARD.png'
+          },
+          {
+            name: 'SkinxAI',
+            shortDesc: 'AI Skin Lesion Classifier',
+            category: 'Healthcare AI - Medical Imaging',
+            fullDesc: 'EfficientNet-B7 CNN achieving 85.2% sensitivity for malignant lesion detection. GDPR-compliant with Grad-CAM explainability for clinical decision support.',
+            tech: ['PyTorch', 'EfficientNet-B7', 'Grad-CAM', 'GDPR'],
+            github: 'github.com/AtamerErkal/skin-lesion-classifier',
+            live: 'skinxai.streamlit.app',
+            emoji: '⚕️',
+            image: 'images/SkinXAI.png'
+          },
+          {
+            name: 'ClinicOps',
+            shortDesc: 'End-to-End MLOps Platform',
+            category: 'Healthcare Operations & Analytics',
+            fullDesc: 'Complete MLOps pipeline for hospital patient stay prediction (R²=0.918). Full CI/CD with MLflow, DVC, Docker, and automated drift detection.',
+            tech: ['MLflow', 'DVC', 'Azure', 'Docker', 'GitHub Actions'],
+            github: 'github.com/AtamerErkal/ClinicOps',
+            live: null,
+            emoji: '🏥',
+            image: 'images/ClinicOps.png'
+          },
+          {
+            name: 'Explainable AI Dashboard',
+            shortDesc: 'Model Interpretability & Trust',
+            category: 'Model Interpretation',
+            fullDesc: 'Interactive dashboard with SHAP & LIME visualizations for transparent AI decision-making. Audit-ready for high-stakes healthcare and defence applications.',
+            tech: ['SHAP', 'LIME', 'Streamlit', 'Interpretability'],
+            github: 'github.com/AtamerErkal/explainable_ai_dashboard',
+            live: 'xai-dashboard.streamlit.app',
+            emoji: '🔍',
+            image: 'images/XAI.png'
+          }
+        ]
+      },
+      contact: {
+        title: 'Contact',
+        subtitle: 'Open to ML Engineer, Data Scientist, or AI Engineer roles in healthcare, defence, or clinical decision support.',
+        location: 'Ulm, Germany (+150km) | Hybrid/Remote'
+      }
+    },
+    de: {
+      nav: ['Über mich', 'Skills', 'Projekte', 'Kontakt'],
+      hero: {
+        subtitle: 'MLOps Engineer & Healthcare/Defence AI Spezialist'
+      },
+      about: {
+        title: 'Über mich',
+        text: "Machine Learning Engineer mit 5+ Jahren Erfahrung beim Aufbau produktionsreifer ML-Systeme in regulierten, sicherheitskritischen Umgebungen. Spezialisierung auf MLOps-Pipelines, Explainable AI und Healthcare/Defence-Anwendungen. Ehemaliger NATO-Planungsoffizier mit nachgewiesener Erfolgsbilanz."
+      },
+      skills: {
+        title: 'Skills',
+        categories: [
+          {
+            label: 'Machine Learning',
+            items: ['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'CNNs']
+          },
+          {
+            label: 'MLOps & Cloud',
+            items: ['MLflow', 'DVC', 'Docker', 'GitHub Actions', 'Azure ML', 'CI/CD']
+          },
+          {
+            label: 'Datenengineering',
+            items: ['SQL (PostgreSQL)', 'Pandas', 'NumPy', 'Git', 'ETL', 'Daten-Pipelines']
+          },
+          {
+            label: 'Visualisierung',
+            items: ['Power BI', 'Matplotlib', 'Seaborn', 'Plotly', 'Streamlit', 'Dashboards']
+          },
+          {
+            label: 'Healthcare & Compliance',
+            items: ['Medizinische Bildgebung', 'GDPR', 'EU AI Act', 'Klinische Analytik', 'EHR Integration', 'Patientensicherheit']
+          },
+          {
+            label: 'Defence & Security',
+            items: ['NATO-Operationen', 'Threat Assessment', 'Sicherheitskritische Systeme', 'Echtzeit-Analyse', 'Operationale Planung', 'Datensicherheit']
+          }
+        ]
+      },
+      projects: {
+        title: 'Projekte',
+        items: [
+          {
+            name: 'VANGUARD',
+            shortDesc: 'Luftverfolgungsklassifizierung',
+            category: 'Defence AI & Threat Assessment',
+            fullDesc: 'XGBoost-basierte Luftbedrohungsklassifizierung für NATO C2-Systeme. Echtzeit-Situationsbewusstsein mit 3D-Flugbahnvisualisierung und Anomalieerkennung.',
+            tech: ['XGBoost', 'Python', '3D Visualization', 'Defence AI'],
+            github: 'github.com/AtamerErkal/VANGUARD_Project',
+            live: 'vanguard-ai.streamlit.app',
+            emoji: '🛡️',
+            image: 'images/VANGUARD.png'
+          },
+          {
+            name: 'SkinxAI',
+            shortDesc: 'KI-Hautläsionsklassifizierer',
+            category: 'Healthcare AI - Medizinische Bildgebung',
+            fullDesc: 'EfficientNet-B7 CNN mit 85,2% Sensitivität für maligne Läsionserkennung. GDPR-konform mit Grad-CAM Erklärbarkeit für klinische Entscheidungsunterstützung.',
+            tech: ['PyTorch', 'EfficientNet-B7', 'Grad-CAM', 'GDPR'],
+            github: 'github.com/AtamerErkal/skin-lesion-classifier',
+            live: 'skinxai.streamlit.app',
+            emoji: '⚕️',
+            image: 'images/SkinXAI.png'
+          },
+          {
+            name: 'ClinicOps',
+            shortDesc: 'End-to-End MLOps-Plattform',
+            category: 'Healthcare Operations & Analytics',
+            fullDesc: 'Komplette MLOps-Pipeline für Patientenverweildauer-Vorhersage (R²=0,918). Vollständiger CI/CD mit MLflow, DVC, Docker und automatisierter Drift-Erkennung.',
+            tech: ['MLflow', 'DVC', 'Azure', 'Docker', 'GitHub Actions'],
+            github: 'github.com/AtamerErkal/ClinicOps',
+            live: null,
+            emoji: '🏥',
+            image: 'images/ClinicOps.png'
+          },
+          {
+            name: 'Explainable AI Dashboard',
+            shortDesc: 'Modellinterpretabilität & Vertrauen',
+            category: 'Modellinterpretation',
+            fullDesc: 'Interaktives Dashboard mit SHAP & LIME Visualisierungen für transparente KI-Entscheidungsfindung. Audit-bereit für hochrisikante Healthcare und Defence Anwendungen.',
+            tech: ['SHAP', 'LIME', 'Streamlit', 'Interpretability'],
+            github: 'github.com/AtamerErkal/explainable_ai_dashboard',
+            live: 'xai-dashboard.streamlit.app',
+            emoji: '🔍',
+            image: 'images/XAI.png'
+          }
+        ]
+      },
+      contact: {
+        title: 'Kontakt',
+        subtitle: 'Offen für ML Engineer, Data Scientist oder AI Engineer Positionen im Healthcare, Defence oder klinische Entscheidungsunterstützung.',
+        location: 'Ulm, Deutschland (+150km) | Hybrid/Remote'
+      }
+    }
+  };
+
+  const c = content[lang];
+
+  return (
+    <div className="bg-slate-950 text-slate-100 min-h-screen font-sans">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="text-xl font-bold tracking-tight">AE</div>
+          <div className="hidden md:flex items-center gap-8">
+            {c.nav.map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                onClick={() => setActiveNav(item.toLowerCase())}
+                className={`text-sm font-medium transition ${
+                  activeNav === item.toLowerCase()
+                    ? 'text-blue-400'
+                    : 'text-slate-300 hover:text-blue-400'
+                }`}
+              >
+                {item}
+              </a>
+            ))}
+            <button
+              onClick={() => setLang(lang === 'en' ? 'de' : 'en')}
+              className="ml-4 pl-4 border-l border-slate-700 text-sm font-medium text-slate-300 hover:text-blue-400 transition"
+            >
+              {lang === 'en' ? 'DE' : 'EN'}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="min-h-screen flex items-center justify-center px-6 pt-32 pb-20">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            {/* Left - Text */}
+            <div>
+              <div className="mb-8">
+                <p className="text-blue-400 text-sm font-mono mb-4">💼 {c.hero.subtitle}</p>
+                <h1 className="text-6xl md:text-7xl font-bold leading-tight mb-8 h-24">
+                  <span className="text-white">{displayedText}</span>
+                  <span className="animate-pulse text-blue-400">|</span>
+                </h1>
+              </div>
+              <p className="text-lg text-slate-300 mb-12 leading-relaxed max-w-lg">
+                {lang === 'en'
+                  ? 'Building production-grade AI systems with MLOps, explainability & regulatory compliance.'
+                  : 'Aufbau produktionsreifer KI-Systeme mit MLOps, Erklärbarkeit und regulatorischer Compliance.'}
+              </p>
+              <a href="#projects" className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded transition inline-block">
+                {lang === 'en' ? 'View My Work' : 'Meine Arbeiten ansehen'}
+              </a>
+            </div>
+
+            {/* Right - Photo */}
+            <div className="hidden md:flex justify-center">
+              <div className="w-80 h-96 rounded-lg border-2 border-blue-800/50 overflow-hidden shadow-2xl hover:border-blue-600/80 transition">
+                <img 
+                  src="images/bildjpg.jpg" 
+                  alt="Atamer Erkal" 
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"%3E%3Crect fill="%231e293b" width="400" height="500"/%3E%3Ctext x="50%25" y="50%25" font-size="20" fill="%2394a3b8" text-anchor="middle" dominant-baseline="middle"%3EProfile Photo%3C/text%3E%3C/svg%3E';
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-6 border-t border-slate-800 bg-slate-900/30">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-blue-400">code:about</h2>
+          <div className="max-w-3xl">
+            <p className="text-lg text-slate-300 leading-relaxed">
+              {c.about.text}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-6 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-blue-400">code:skills</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {c.skills.categories.map((cat, idx) => (
+              <div key={idx} className="p-6 bg-slate-900/50 border border-slate-800 rounded-lg hover:border-blue-600/50 transition">
+                <h3 className="text-sm font-bold text-blue-400 mb-4 uppercase tracking-widest">
+                  {cat.label}
+                </h3>
+                <div className="space-y-2">
+                  {cat.items.map((item, i) => (
+                    <div key={i} className="flex items-center gap-2 text-slate-300">
+                      <span className="text-blue-400">▸</span>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-6 border-t border-slate-800 bg-slate-900/30">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-blue-400">code:projects</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {c.projects.items.map((project, idx) => (
+              <div key={idx} className="group bg-slate-900/60 border border-slate-800 rounded-lg overflow-hidden hover:border-blue-600/50 transition">
+                {/* Project Header */}
+                <div className="p-6 border-b border-slate-800">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-4xl">{project.emoji}</span>
+                      <div>
+                        <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition">
+                          {project.name}
+                        </h3>
+                        <p className="text-sm text-slate-400">{project.shortDesc}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-xs text-blue-400 font-medium">{project.category}</p>
+                </div>
+
+                {/* Links */}
+                <div className="px-6 py-4 bg-slate-800/30 flex items-center gap-6 border-b border-slate-800">
+                  <a
+                    href={`https://${project.github}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-slate-300 hover:text-blue-400 transition text-sm font-medium"
+                  >
+                    <Github size={16} />
+                    GitHub
+                  </a>
+                  {project.live && (
+                    <a
+                      href={`https://${project.live}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-slate-300 hover:text-blue-400 transition text-sm font-medium"
+                    >
+                      <ExternalLink size={16} />
+                      {lang === 'en' ? 'Live Demo' : 'Live Demo'}
+                    </a>
+                  )}
+                </div>
+
+                {/* Project Image */}
+                <div className="h-40 bg-gradient-to-br from-blue-900/20 to-slate-900/40 flex items-center justify-center border-b border-slate-800 overflow-hidden">
+                  <img 
+                    src={project.image}
+                    alt={project.name}
+                    className="w-full h-full object-cover hover:scale-105 transition duration-500"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                </div>
+
+                {/* Description */}
+                <div className="p-6">
+                  <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                    {project.fullDesc}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t, i) => (
+                      <span key={i} className="px-2 py-1 bg-slate-800/60 text-xs text-slate-400 rounded border border-slate-700">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-6 border-t border-slate-800">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6 text-blue-400">code:contact</h2>
+          <p className="text-lg text-slate-300 mb-4">
+            {c.contact.subtitle}
+          </p>
+          <p className="text-slate-400 mb-12">{c.contact.location}</p>
+          <div className="flex justify-center gap-6">
+            <a
+              href="https://github.com/AtamerErkal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 bg-slate-800 hover:bg-blue-600/20 border border-slate-700 hover:border-blue-600 rounded transition"
+              title="GitHub"
+            >
+              <Github size={20} />
+            </a>
+            <a
+              href="https://linkedin.com/in/atamererkal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 bg-slate-800 hover:bg-blue-600/20 border border-slate-700 hover:border-blue-600 rounded transition"
+              title="LinkedIn"
+            >
+              <Linkedin size={20} />
+            </a>
+            <a
+              href="mailto:atamererkal.eu@gmail.com"
+              className="p-3 bg-blue-600 hover:bg-blue-700 border border-blue-600 rounded transition"
+              title="Email"
+            >
+              <Mail size={20} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-slate-800 text-center text-slate-500 text-sm">
+        <p>Made with ❤️ | atamererkal.eu@gmail.com</p>
+      </footer>
+    </div>
+  );
+}
